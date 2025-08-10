@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scribe_analyst"
+version = "0.2.0"
+description = "Scribe Analyst (actuals): markdown structure extraction and OpenAI QA over provided context."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "typer>=0.12.3",
+  "pydantic>=2.8.0",
+  "pydantic-settings>=2.4.0",
+  "fastapi>=0.112.0",
+  "uvicorn[standard]>=0.30.0",
+  "httpx>=0.27.0",
+  "rich>=13.7.0",
+  "python-dotenv>=1.0.1",
+  "markdown-it-py>=3.0.0"
+]
+[project.optional-dependencies]
+all = []
+[project.scripts]
+scribeanalyst = "scribe_analyst.cli:app"
